@@ -1,0 +1,145 @@
+---
+import Base from '../layouts/Base.astro';
+import { consultingContactHref, consultingEmailAddress } from '../consulting';
+---
+
+<Base
+  title="Consulting Services | Steel & Code"
+  description="Practical data, automation, and AI help for small businesses. Projects from $250. Start with a free 30-minute discovery call."
+  noindex={!consultingContactHref}
+>
+  <section class="page-head consulting-intro" aria-labelledby="consulting-title">
+    <div>
+      <p class="eyebrow">CONSULTING · FOR YOUR BUSINESS</p>
+      <h1 id="consulting-title">Build, for your business.</h1>
+      <p class="lead">You don’t need to become technical to use technology well. We help small businesses stop doing repetitive work by hand, keep their data clean and trustworthy, and make better decisions — in plain English, without the jargon.</p>
+    </div>
+    <div class="cta-card">
+      <p class="eyebrow">START HERE</p>
+      <p class="cta-title">Free 30-minute discovery call</p>
+      <p class="cta-blurb">Tell us what’s slowing you down. We’ll listen, ask a few questions, and tell you honestly whether we can help.</p>
+      {consultingContactHref && (
+        <a class="button" href={consultingContactHref}>{consultingEmailAddress ? 'Email to book a call' : 'Book a discovery call'} <span aria-hidden="true">↗</span></a>
+      )}
+    </div>
+  </section>
+
+  <section class="services" aria-labelledby="services-title">
+    <p class="eyebrow">01 / SERVICES</p>
+    <h2 id="services-title">Ways we can help</h2>
+    <div class="service-grid">
+      <article class="service">
+        <p class="eyebrow">DATA RESCUE · FROM $250</p>
+        <h3>Business Data Rescue</h3>
+        <p class="service-summary">Messy spreadsheets, duplicate records, and reports that don’t add up — sorted out.</p>
+        <ul>
+          <li>Spreadsheet cleanup</li>
+          <li>Data organization</li>
+          <li>Data quality assessment</li>
+          <li>SQL troubleshooting</li>
+        </ul>
+      </article>
+      <article class="service">
+        <p class="eyebrow">AUTOMATION · FROM $750</p>
+        <h3>Business Process Automation</h3>
+        <p class="service-summary">Stop doing the same copy-paste tasks by hand, every week.</p>
+        <ul>
+          <li>Repetitive task automation</li>
+          <li>Automated reporting</li>
+          <li>Python-based business solutions</li>
+          <li>Data and system integration</li>
+        </ul>
+      </article>
+      <article class="service">
+        <p class="eyebrow">AI READINESS · FROM $1,500</p>
+        <h3>AI Business Readiness Assessment</h3>
+        <p class="service-summary">Know where AI can actually help your business — and where it can’t.</p>
+        <ul>
+          <li>Business process assessment</li>
+          <li>AI opportunity identification</li>
+          <li>Data readiness and security evaluation</li>
+          <li>Implementation roadmap</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="services approach" aria-labelledby="approach-title">
+    <p class="eyebrow">02 / HOW WE WORK</p>
+    <h2 id="approach-title">Small steps, clear results</h2>
+    <p>We start with a free discovery call, agree on a single clear goal, then build the smallest thing that solves the problem. You’ll see progress you can actually use — not a stack of reports. Plain-English explanations throughout, and nothing you can’t understand or maintain after we’re done.</p>
+  </section>
+
+  <section id="discover" class="closing request" aria-labelledby="discover-title">
+    <p class="eyebrow">03 / GET STARTED</p>
+    <h2 id="discover-title">Book a free discovery call</h2>
+    {consultingContactHref ? (
+      <>
+        <p class="lead">Spend 30 minutes with us, at no cost. Tell us what’s taking too long or keeping you up at night, and we’ll recommend the simplest next step.</p>
+        <a class="button" href={consultingContactHref}>{consultingEmailAddress ? 'Email to book your call' : 'Book a discovery call'} <span aria-hidden="true">↗</span></a>
+        {consultingEmailAddress && <p class="muted contact-address">{consultingEmailAddress}</p>}
+      </>
+    ) : (
+      <p class="lead">Consulting inquiries aren’t open yet. Please check back soon.</p>
+    )}
+  </section>
+</Base>
+
+<style>
+  .consulting-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: clamp(26px, 5vw, 72px);
+    align-items: center;
+  }
+  .consulting-intro .lead { margin-bottom: 0; }
+  .cta-card {
+    padding: clamp(22px, 4vw, 42px);
+    background: #172630;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+  }
+  .cta-card .eyebrow { margin-bottom: 14px; }
+  .cta-title {
+    font-size: 1.35rem;
+    font-weight: 500;
+    letter-spacing: -.02em;
+    margin: 0 0 14px;
+  }
+  .cta-blurb { color: var(--muted); line-height: 1.75; margin: 0 0 24px; }
+  .services { padding-top: 38px; border-top: 1px solid var(--line); }
+  .services + .services { margin-top: 42px; }
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .service {
+    padding: clamp(18px, 3vw, 30px);
+    border: 1px solid var(--line);
+    background: #172630;
+    display: flex;
+    flex-direction: column;
+  }
+  .service .eyebrow { margin-bottom: 14px; }
+  .service ul {
+    margin: 0;
+    padding-left: 20px;
+    color: var(--muted);
+    font-size: .95rem;
+    line-height: 1.9;
+  }
+  .service-summary { color: var(--muted); line-height: 1.7; margin: 0 0 14px; }
+  .approach p {
+    max-width: 720px;
+    color: var(--muted);
+    line-height: 1.75;
+    margin: 0;
+  }
+  .request { scroll-margin-top: 20px; }
+  .request .lead { max-width: 650px; }
+  .contact-address { overflow-wrap: anywhere; }
+  @media (max-width: 760px) {
+    .consulting-intro, .service-grid { grid-template-columns: 1fr; }
+  }
+</style>
